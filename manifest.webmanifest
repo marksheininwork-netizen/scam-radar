@@ -1,0 +1,11 @@
+{
+  "name": "Scam Radar",
+  "short_name": "Scam Radar",
+  "description": "Spot scam texts, DMs and emails. Runs on your device.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#0b1b33",
+  "icons": [{ "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

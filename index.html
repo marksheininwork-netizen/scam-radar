@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scam Radar: spot scam texts, DMs and emails</title>
+  <meta name="description" content="Paste a suspicious text, DM or email. Scam Radar highlights the red flags, checks every link and tells you what to do. It runs entirely in your browser.">
+  <meta name="theme-color" content="#0b1b33">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#check" aria-label="Scam Radar home">
+        <img src="icons/icon.svg" alt="" width="34" height="34">
+        <span class="wordmark">Scam<span>Radar</span></span>
+      </a>
+      <nav class="tabs" aria-label="Sections">
+        <a href="#check" data-tab="check"><svg class="i" aria-hidden="true"><use href="#i-radar"/></svg><span>Check</span></a>
+        <a href="#practice" data-tab="practice"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg><span>Practice</span></a>
+        <a href="#flags" data-tab="flags"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg><span>Red flags</span></a>
+        <a href="#help" data-tab="help"><svg class="i" aria-hidden="true"><use href="#i-life"/></svg><span>Get help</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="tab-check" class="tab" aria-labelledby="check-title">
+      <div class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <p class="eyebrow"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Runs 100% on your device · Nothing is uploaded</p>
+            <h1 id="check-title">Is this message<br><span class="grad">a scam?</span></h1>
+            <p class="lead">Paste a text, DM or email. Scam Radar highlights the red flags, unmasks every link, and tells you exactly what to do next.</p>
+          </div>
+          <div class="radar" aria-hidden="true">
+            <svg viewBox="0 0 200 200">
+              <circle cx="100" cy="100" r="92" class="r1"/><circle cx="100" cy="100" r="64" class="r2"/><circle cx="100" cy="100" r="36" class="r3"/>
+              <path d="M100 8v184M8 100h184" class="cross"/>
+              <path class="sweep" d="M100 100 L100 8 A92 92 0 0 1 182 60 Z"/>
+              <circle cx="146" cy="56" r="6" class="blip red"/><circle cx="62" cy="132" r="5" class="blip"/><circle cx="128" cy="140" r="4" class="blip"/>
+            </svg>
+          </div>
+        </div>
+        <div class="wrap">
+          <form id="check-form" class="checker">
+            <div class="checker-head">
+              <label for="msg"><svg class="i" aria-hidden="true"><use href="#i-msg"/></svg>Message to check</label>
+              <button type="button" class="btn ghost sm" id="paste" hidden><svg class="i" aria-hidden="true"><use href="#i-clip"/></svg>Paste</button>
+            </div>
+            <textarea id="msg" rows="5" placeholder="Paste the text, DM or email here…" spellcheck="false"></textarea>
+            <div class="checker-bar">
+              <button type="submit" class="btn primary"><svg class="i" aria-hidden="true"><use href="#i-radar"/></svg>Check it</button>
+              <button type="button" class="btn secondary" id="sample"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg>Try an example</button>
+              <span class="kbd-hint">or press <kbd>Ctrl</kbd> <kbd>Enter</kbd></span>
+              <button type="button" class="btn ghost" id="clear" hidden><svg class="i" aria-hidden="true"><use href="#i-x"/></svg>Clear</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div class="wrap">
+        <div id="result" aria-live="polite"></div>
+        <div id="how" class="how">
+          <article><span class="num">1</span><h3>Paste</h3><p>Copy any text, DM, email or link that feels off and paste it above.</p></article>
+          <article><span class="num">2</span><h3>Scan</h3><p>Scam Radar checks it for 13 kinds of red flags and unmasks where each link really goes.</p></article>
+          <article><span class="num">3</span><h3>Act</h3><p>Get a clear verdict and the exact next steps: block, report, or check with the sender.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-practice" class="tab wrap page" aria-labelledby="practice-title" hidden>
+      <header class="page-head"><h1 id="practice-title">Scam or safe?</h1>
+        <p class="lead">Ten real-looking messages. Decide if each one is a scam, then see the red flags you might have missed.</p></header>
+      <div id="practice-root"></div>
+    </section>
+
+    <section id="tab-flags" class="tab wrap page" aria-labelledby="flags-title" hidden>
+      <header class="page-head"><h1 id="flags-title">The red flags</h1>
+        <p class="lead">These are the patterns Scam Radar looks for. Learn them and you'll spot most scams without any app.</p></header>
+      <div id="flags-root"></div>
+    </section>
+
+    <section id="tab-help" class="tab wrap page" aria-labelledby="help-title" hidden>
+      <header class="page-head"><h1 id="help-title">Clicked, paid or shared something?</h1>
+        <p class="lead">It happens to adults and experts too. Acting fast makes the biggest difference, and you're not in trouble for asking for help.</p></header>
+      <div id="help-root"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div>
+        <a class="brand small" href="#check"><img src="icons/icon.svg" alt="" width="26" height="26"><span class="wordmark">Scam<span>Radar</span></span></a>
+        <p>Scam Radar checks for common warning signs. It can't promise a message is safe, so when money, codes or personal info are involved, check with the sender another way first.</p>
+      </div>
+      <div>
+        <p><b>Private by design.</b> Your messages never leave this page: no server, no accounts, no tracking. A strict security policy blocks the page from sending data anywhere.</p>
+        <p>A student project for GenHacks 2026. <a href="https://github.com/marksheininwork-netizen/scam-radar" target="_blank" rel="noopener">Source code</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <svg width="0" height="0" class="sprite" aria-hidden="true">
+    <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6-6"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+    <symbol id="i-life" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m5.6 5.6 3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-msg" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 9v5M12 17v.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-retry" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+  </svg>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
